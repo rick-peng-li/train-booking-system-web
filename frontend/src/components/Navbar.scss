@@ -1,0 +1,176 @@
+.navbar {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 700px;
+  width: calc(100% - 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  z-index: 1000;
+
+  .logo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #1e293b;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+    &:hover { transform: scale(1.02); }
+    .icon { font-size: 1.25rem; }
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    .nav-item {
+      text-decoration: none;
+      color: #64748b;
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s ease;
+      &:hover { color: #1e293b; }
+      svg { opacity: 0.7; }
+    }
+
+    .register-btn {
+      padding: 0.45rem 1.1rem;
+      background: #1e293b;
+      color: #fff !important;
+      font-size: 0.72rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      &:hover {
+        background: #0f172a;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 16px rgba(30, 41, 59, 0.1);
+      }
+    }
+
+    // ── Avatar & Dropdown ──────────────────────────────────────
+    .avatar-wrapper {
+      position: relative;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, hsl(221, 83%, 53%), hsl(262, 83%, 58%));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+
+      &:hover {
+        transform: scale(1.08);
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+      }
+    }
+
+    .avatar-dropdown {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      right: 0;
+      min-width: 200px;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 0.85rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      padding: 0.4rem;
+      z-index: 9999;
+      animation: dropIn 0.15s ease;
+
+      @keyframes dropIn {
+        from { opacity: 0; transform: translateY(-6px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      .dropdown-user-info {
+        padding: 0.55rem 0.75rem 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+
+        .dropdown-name {
+          font-weight: 700;
+          font-size: 0.82rem;
+          color: #1e293b;
+        }
+        .dropdown-email {
+          font-size: 0.7rem;
+          color: #94a3b8;
+        }
+      }
+
+      .dropdown-divider {
+        height: 1px;
+        background: #f1f5f9;
+        margin: 0.25rem 0;
+      }
+
+      .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #475569;
+        text-decoration: none;
+        background: none;
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+
+        svg { opacity: 0.7; flex-shrink: 0; }
+
+        &:hover {
+          background: #f1f5f9;
+          color: #1e293b;
+          svg { opacity: 1; }
+        }
+
+        &--danger:hover {
+          background: #fef2f2;
+          color: #ef4444;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    width: calc(100% - 1rem);
+    padding: 0.5rem 1rem;
+    .nav-links .nav-item:not([href="/bookings"]) { display: none; }
+  }
+}
